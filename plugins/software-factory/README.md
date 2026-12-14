@@ -27,7 +27,9 @@ It also runs queues of work items in dependency order, and guides the agent when
 | `skills/software-factory/execution/` | guides for executing, planning, reviewing and writing back, plus the templates and scripts behind the work-item directory |
 | `skills/software-factory/authoring/` | a writing guide for each record type |
 | `agents/envole-reviewer.md` | the reviewer subagent |
+| `skills/software-factory/connect/` | the connection guide and the script that detects or creates the Envole MCP connection |
 | `commands/implement.md` | `/software-factory:implement <work items>` |
+| `commands/connect.md` | `/software-factory:connect` |
 
 ## Install
 
@@ -41,11 +43,13 @@ For other platforms, see the repository README.
 
 ## Connecting the Envole MCP
 
-The plugin registers an MCP server named `envole`, configured from two environment variables:
-- **`ENVOLE_API_KEY`**: an MCP key with write permission. Create it in Envole, from a spec's **Connect MCP** dialog.
-- **`ENVOLE_MCP_URL`**: the MCP endpoint that dialog shows. Claude Code falls back to the hosted endpoint when this isn't set.
+The plugin talks to Envole through an MCP server named `envole`. Run `/software-factory:connect` once after installing:
+- **You already connected `envole`**, for example with the snippet from Envole's **MCP Setup** dialog: the plugin uses that connection and its key. Nothing else to set.
+- **You haven't:** set `ENVOLE_API_KEY` to an MCP key with write permission, from the same dialog. The connect step then creates the connection, or uses the one the plugin bundles, and reads the key from that variable.
 
-If you've already connected an `envole` MCP server yourself, the plugin works with that too.
+The endpoint defaults to the hosted Envole MCP, `https://api.envole.ai/v1/team/mcp`. Set `ENVOLE_MCP_URL` only to use another one.
+
+In Claude Code, the plugin bundles its own `envole` server, and Claude Code drops it when you already have a server at the same address. In Cursor, Codex and Gemini CLI, the connect step adds the server only when there's none yet. Kiro uses the power's bundled server.
 
 ## Adapting it
 

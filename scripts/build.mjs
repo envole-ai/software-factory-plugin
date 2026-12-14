@@ -13,6 +13,7 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pluginName = 'software-factory';
 const pluginRoot = join(repositoryRoot, 'plugins', pluginName);
 const distributionRoot = join(repositoryRoot, 'dist');
+const defaultMcpUrl = 'https://api.envole.ai/v1/team/mcp';
 
 const problems = [];
 const report = (message) => problems.push(message);
@@ -71,10 +72,18 @@ function validateManifests() {
     if (!source || !existsSync(join(repositoryRoot, source))) report(`${path}: source ${source} does not exist`);
   }
 
+  // Claude Code and Kiro bundle the server; Cursor, Codex and Gemini get it from the connect step,
+  // because they don't drop a bundled server that duplicates one the user already connected.
   for (const path of ['.mcp.json', 'mcp.json']) {
-    const configuration = readJson(join(pluginRoot, path));
-    if (configuration && !configuration.mcpServers?.envole) report(`${path}: must register the "envole" MCP server`);
+    const server = readJson(join(pluginRoot, path))?.mcpServers?.envole;
+    if (!server) report(`${path}: must register the "envole" MCP server`);
+    else if (!server.url?.includes(defaultMcpUrl)) report(`${path}: the envole server must default to ${defaultMcpUrl}`);
   }
+  for (const path of ['.codex-plugin/plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json']) {
+    if (readJson(join(pluginRoot, path))?.mcpServers) report(`${path}: must not bundle an MCP server; the connect step adds it`);
+  }
+  const connectScript = readFileSync(join(pluginRoot, 'skills/software-factory/connect/connect-envole.sh'), 'utf8');
+  if (!connectScript.includes(`DEFAULT_URL="${defaultMcpUrl}"`)) report(`connect-envole.sh: DEFAULT_URL must be ${defaultMcpUrl}`);
 
   const power = readFrontmatter(join(pluginRoot, 'POWER.md'));
   if (power?.version !== claudeManifest?.version) report(`POWER.md: version ${power?.version} differs from ${claudeManifest?.version}`);
@@ -108,7 +117,7 @@ function validateLinks() {
 
 // Each bundle lists the plugin files it contains; directories are copied whole.
 const bundles = {
-  gemini: ['gemini-extension.json', 'GEMINI.md', 'README.md', 'LICENSE', 'skills', 'agents', 'commands/implement.toml'],
+  gemini: ['gemini-extension.json', 'GEMINI.md', 'README.md', 'LICENSE', 'skills', 'agents', 'commands/implement.toml', 'commands/connect.toml'],
   kiro: ['POWER.md', 'mcp.json', 'README.md', 'LICENSE', 'skills', 'agents'],
 };
 

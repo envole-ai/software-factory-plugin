@@ -10,6 +10,5 @@
   "keywords": ["envole", "software-factory", "specs", "requirements", "designs", "work-items", "agentic-engineering"],
   "category": "developer-tools",
   "skills": ["./skills"],
-  "agents": ["./agents"],
-  "mcpServers": "./mcp.json"
+  "agents": ["./agents"]
 }

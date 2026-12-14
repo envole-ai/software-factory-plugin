@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "envole": {
-      "url": "${ENVOLE_MCP_URL}",
+      "url": "https://api.envole.ai/v1/team/mcp",
       "headers": { "Authorization": "Bearer ${ENVOLE_API_KEY}" }
     }
   }

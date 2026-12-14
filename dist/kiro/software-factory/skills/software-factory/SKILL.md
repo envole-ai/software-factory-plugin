@@ -1,11 +1,11 @@
 ---
 name: software-factory
-description: "Work from Envole specs through the Envole MCP: implement one Envole work item or a queue of them with a committed checklist, context index, implementation plan and review log, or create and change specs, requirement documents, designs, work items and tests. Read this first for any Envole spec task, then follow the guide it routes to."
+description: "Work from Envole specs through the Envole MCP: implement one Envole work item or a queue of them with a committed checklist, context index, implementation plan and review log; create and change specs, requirement documents, designs, work items and tests; or connect a coding tool to the Envole MCP. Read this first for any Envole spec task, then follow the guide it routes to."
 ---
 
 # Envole Software Factory
 
-Envole holds a product's intent as a **spec**, and this skill turns a spec's work items into code that stays traceable to it. Every Envole read and write goes through the **Envole MCP** tools. If they are unavailable, stop and tell the user: don't work from memory of a spec.
+Envole holds a product's intent as a **spec**, and this skill turns a spec's work items into code that stays traceable to it. Every Envole read and write goes through the **Envole MCP** tools. If they are missing, or a call fails with 401 or 403, follow [connect/connect.md](connect/connect.md) before anything else. Never work from memory of a spec.
 
 ## Records
 
@@ -44,6 +44,7 @@ Envole holds a product's intent as a **spec**, and this skill turns a spec's wor
 
 | Task | Read |
 |------|------|
+| Connecting to the Envole MCP, or fixing a broken connection | [connect/connect.md](connect/connect.md) |
 | Implementing one work item | [execution/execute-work-item.md](execution/execute-work-item.md) |
 | Implementing several work items, a phase or a whole spec | [execution/execute-work-item.md](execution/execute-work-item.md), section *Queue* |
 | Writing the implementation plan | [execution/writing-implementation-plans.md](execution/writing-implementation-plans.md) |

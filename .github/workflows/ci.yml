@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: Check script syntax
-        run: for script in plugins/software-factory/skills/software-factory/execution/scripts/*.sh; do bash -n "$script"; done
+        run: for script in plugins/software-factory/skills/software-factory/*/scripts/*.sh plugins/software-factory/skills/software-factory/connect/*.sh; do bash -n "$script"; done
       - name: Validate plugin and check dist/ is current
         run: npm run check
       - name: Test

@@ -4,9 +4,9 @@ The Software Factory plugin lets coding agents implement Envole work items and a
 
 ## Install
 
-Every platform needs these two environment variables set first:
-- `ENVOLE_API_KEY`: an Envole MCP key with write permission, from a spec's **Connect MCP** dialog;
-- `ENVOLE_MCP_URL`: the endpoint shown in the same dialog.
+The quickest start is from Envole: open any spec, then **MCP Setup**. Paste the connection snippet for your tool, then copy the Software Factory prompt into your coding agent, which installs the plugin and connects it.
+
+After installing by hand, run `/software-factory:connect` once. It reuses an `envole` MCP server you've already connected. Otherwise it needs `ENVOLE_API_KEY`, an Envole MCP key with write permission from the same dialog, and creates the connection itself. The endpoint defaults to `https://api.envole.ai/v1/team/mcp`; set `ENVOLE_MCP_URL` to use another.
 
 **Claude Code**
 

@@ -6,7 +6,6 @@
   "homepage": "https://envole.ai",
   "keywords": ["envole", "software-factory", "specs", "requirements", "designs", "work-items", "agentic-engineering"],
   "skills": "./skills",
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Envole Software Factory",
     "shortDescription": "Implement Envole work items traceably, and author Envole specs, through the Envole MCP.",
