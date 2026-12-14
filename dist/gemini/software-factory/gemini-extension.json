@@ -1,0 +1,12 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "description": "Implement Envole work items with traceable execution (context from requirements and designs, a written plan, an independent review, and write-back to Envole), and author specs, requirement documents, designs, work items and tests through the Envole MCP.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "envole": {
+      "httpUrl": "${ENVOLE_MCP_URL}",
+      "headers": { "Authorization": "Bearer ${ENVOLE_API_KEY}" }
+    }
+  }
+}

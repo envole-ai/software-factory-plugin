@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "envole": {
+      "url": "${ENVOLE_MCP_URL}",
+      "headers": { "Authorization": "Bearer ${ENVOLE_API_KEY}" }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "description": "Implement Envole work items with traceable execution (context from requirements and designs, a written plan, an independent review, and write-back to Envole), and author specs, requirement documents, designs, work items and tests through the Envole MCP.",
+  "author": { "name": "Envole", "url": "https://envole.ai" },
+  "homepage": "https://envole.ai",
+  "keywords": ["envole", "software-factory", "specs", "requirements", "designs", "work-items", "agentic-engineering"],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Envole Software Factory",
+    "shortDescription": "Implement Envole work items traceably, and author Envole specs, through the Envole MCP.",
+    "longDescription": "Turns Envole work items into code that stays traceable to its spec: the agent reads the requirements, acceptance criteria and every relevant design, writes an implementation plan before any code, works through a committed checklist, has the change reviewed independently, then links the code and records test results back in Envole.",
+    "category": "developer-tools",
+    "capabilities": [
+      "Work item execution with a committed checklist, context index, plan and review log",
+      "Queues of work items in dependency order",
+      "Independent review against acceptance criteria and designs",
+      "Authoring guidance for specs, requirement documents, designs, work items and tests"
+    ],
+    "brandColor": "#111827",
+    "defaultPrompt": "Use the Envole Software Factory workflow to implement the current work item: initialize its execution directory, read its requirements and designs, write the plan, keep the checklist, run the review, and write back to Envole."
+  }
+}
