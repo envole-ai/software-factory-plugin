@@ -1,6 +1,6 @@
 ---
-name: software-factory
-user-invocable: false
+name: envole
+argument-hint: <any Envole task, e.g. write a design for payments>
 description: "Work from Envole specs through the Envole MCP: implement one Envole work item or a queue of them with a committed checklist, context index, implementation plan and review log; create and change specs, requirement documents, designs, work items and tests; or connect a coding tool to the Envole MCP. Read this first for any Envole spec task, then follow the guide it routes to."
 ---
 

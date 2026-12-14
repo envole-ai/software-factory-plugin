@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 
-const script = resolve(import.meta.dirname, '../plugins/envole-sw-factory/skills/software-factory/connect/connect-envole.sh');
+const script = resolve(import.meta.dirname, '../plugins/envole-sw-factory/skills/envole/connect/connect-envole.sh');
 const defaultUrl = 'https://api.envole.ai/v1/team/mcp';
 const secret = 'sk-test-secret-value';
 

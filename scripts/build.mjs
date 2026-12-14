@@ -82,7 +82,7 @@ function validateManifests() {
   for (const path of ['.codex-plugin/plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json']) {
     if (readJson(join(pluginRoot, path))?.mcpServers) report(`${path}: must not bundle an MCP server; the connect step adds it`);
   }
-  const connectScript = readFileSync(join(pluginRoot, 'skills/software-factory/connect/connect-envole.sh'), 'utf8');
+  const connectScript = readFileSync(join(pluginRoot, 'skills/envole/connect/connect-envole.sh'), 'utf8');
   if (!connectScript.includes(`DEFAULT_URL="${defaultMcpUrl}"`)) report(`connect-envole.sh: DEFAULT_URL must be ${defaultMcpUrl}`);
 
   const power = readFrontmatter(join(pluginRoot, 'POWER.md'));

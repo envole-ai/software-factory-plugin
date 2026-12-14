@@ -23,11 +23,12 @@ It also runs queues of work items in dependency order, and guides the agent when
 
 | Path | What it is |
 |------|------------|
-| `skills/software-factory/SKILL.md` | entry point: the Envole records, the ground rules and the routing table |
-| `skills/software-factory/execution/` | guides for executing, planning, reviewing and writing back, plus the templates and scripts behind the work-item directory |
-| `skills/software-factory/authoring/` | a writing guide for each record type |
+| `skills/envole/SKILL.md` | entry point: the Envole records, the ground rules and the routing table |
+| `skills/envole/execution/` | guides for executing, planning, reviewing and writing back, plus the templates and scripts behind the work-item directory |
+| `skills/envole/authoring/` | a writing guide for each record type |
 | `agents/envole-reviewer.md` | the reviewer subagent |
-| `skills/software-factory/connect/` | the connection guide and the script that detects or creates the Envole MCP connection |
+| `skills/envole/connect/` | the connection guide and the script that detects or creates the Envole MCP connection |
+| `skills/envole/SKILL.md` as a command | `/envole-sw-factory:envole <any Envole task>`: loads the rules and routing, then does the task |
 | `commands/implement.md` | `/envole-sw-factory:implement <work items>` |
 | `commands/connect.md` | `/envole-sw-factory:connect` |
 
@@ -54,4 +55,4 @@ In Claude Code, the plugin bundles its own `envole` server, and Claude Code drop
 
 ## Adapting it
 
-The checklist template, `skills/software-factory/execution/scripts/checklist-template.md`, is meant to change. Add the build commands, test suites, migrations and release gates that your repository needs.
+The checklist template, `skills/envole/execution/scripts/checklist-template.md`, is meant to change. Add the build commands, test suites, migrations and release gates that your repository needs.
