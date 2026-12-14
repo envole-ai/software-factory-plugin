@@ -1,5 +1,6 @@
 ---
 name: software-factory
+user-invocable: false
 description: "Work from Envole specs through the Envole MCP: implement one Envole work item or a queue of them with a committed checklist, context index, implementation plan and review log; create and change specs, requirement documents, designs, work items and tests; or connect a coding tool to the Envole MCP. Read this first for any Envole spec task, then follow the guide it routes to."
 ---
 
@@ -36,6 +37,7 @@ Envole holds a product's intent as a **spec**, and this skill turns a spec's wor
   `get_design_document` returns metadata only; the decisions are in the content.
 - **No code before the plan.** Write `implementation-plan.md` before you create or change a single implementation file.
 - **The checklist is the contract.** Every checklist item ends as `[x]`, or as `[SKIP]` followed by a reason line. An unchecked item at handoff is an execution failure.
+- **Read a spec's contents from the spec, not from a list.** `list_specs` and `list_org_specs` return spec summaries: their `requirementDocumentIds` and `signals` are `null`, meaning not loaded, never "none". Use `get_spec_state` for a spec's documents and work items, and `list_requirements` for a requirement document's requirements.
 - **Scope is the work item's `inScope`.** Note what else you find; don't build it.
 - **Humans close work.** The agent moves a work item to `IN_REVIEW` at most. `DONE`, accepting proposals, deleting and archiving records happen only when the user asks.
 - **Version control follows the user.** Commit, push, open a pull request or merge only when the user or the repository's workflow asks for it.

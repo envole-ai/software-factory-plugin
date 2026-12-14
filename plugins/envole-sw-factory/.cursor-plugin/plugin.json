@@ -1,10 +1,14 @@
 {
-  "name": "software-factory",
+  "name": "envole-sw-factory",
+  "displayName": "Envole Software Factory",
   "version": "0.1.0",
   "description": "Implement Envole work items with traceable execution (context from requirements and designs, a written plan, an independent review, and write-back to Envole), and author specs, requirement documents, designs, work items and tests through the Envole MCP.",
-  "author": { "name": "Envole", "url": "https://envole.ai" },
+  "author": { "name": "Envole" },
   "homepage": "https://envole.ai",
   "repository": "https://github.com/envole-ai/software-factory-plugin",
   "license": "MIT",
-  "keywords": ["envole", "software-factory", "specs", "requirements", "designs", "work-items", "agentic-engineering"]
+  "keywords": ["envole", "software-factory", "specs", "requirements", "designs", "work-items", "agentic-engineering"],
+  "category": "developer-tools",
+  "skills": ["./skills"],
+  "agents": ["./agents"]
 }

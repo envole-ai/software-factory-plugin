@@ -1,5 +1,5 @@
 ---
-name: software-factory
+name: envole-sw-factory
 description: Implement Envole work items with traceable execution (context from requirements and designs, a written plan, an independent review, and write-back to Envole), and author specs, requirement documents, designs, work items and tests through the Envole MCP.
 version: 0.1.0
 ---

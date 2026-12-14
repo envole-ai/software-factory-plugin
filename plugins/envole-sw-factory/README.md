@@ -28,22 +28,23 @@ It also runs queues of work items in dependency order, and guides the agent when
 | `skills/software-factory/authoring/` | a writing guide for each record type |
 | `agents/envole-reviewer.md` | the reviewer subagent |
 | `skills/software-factory/connect/` | the connection guide and the script that detects or creates the Envole MCP connection |
-| `commands/implement.md` | `/software-factory:implement <work items>` |
-| `commands/connect.md` | `/software-factory:connect` |
+| `commands/implement.md` | `/envole-sw-factory:implement <work items>` |
+| `commands/connect.md` | `/envole-sw-factory:connect` |
 
 ## Install
 
 In Claude Code:
 
 ```
-/plugin install software-factory --marketplace envole-ai/software-factory-plugin
+/plugin marketplace add envole-ai/software-factory-plugin
+/plugin install envole-sw-factory@envole
 ```
 
 For other platforms, see the repository README.
 
 ## Connecting the Envole MCP
 
-The plugin talks to Envole through an MCP server named `envole`. Run `/software-factory:connect` once after installing:
+The plugin talks to Envole through an MCP server named `envole`. Run `/envole-sw-factory:connect` once after installing:
 - **You already connected `envole`**, for example with the snippet from Envole's **MCP Setup** dialog: the plugin uses that connection and its key. Nothing else to set.
 - **You haven't:** set `ENVOLE_API_KEY` to an MCP key with write permission, from the same dialog. The connect step then creates the connection, or uses the one the plugin bundles, and reads the key from that variable.
 

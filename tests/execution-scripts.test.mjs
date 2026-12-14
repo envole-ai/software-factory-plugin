@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 
-const scriptsRoot = resolve(import.meta.dirname, '../plugins/software-factory/skills/software-factory/execution/scripts');
+const scriptsRoot = resolve(import.meta.dirname, '../plugins/envole-sw-factory/skills/software-factory/execution/scripts');
 const workItemDirectory = (root) => join(root, '.swe-factory', 'wi-1');
 
 let workingDirectory;
