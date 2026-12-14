@@ -60,7 +60,7 @@ Envole holds a product's intent as a **spec**, and this skill turns a spec's wor
 
 ## Execution artifacts
 
-Each work item gets a directory, `.swe-factory/<work-item-id>/`, at the repository root. [execution/scripts/init-work-item.sh](execution/scripts/init-work-item.sh) creates it, and the files are committed with the change. That way, reviewers see how the work was done, and any later session can resume it.
+Each work item gets a directory, `.swe-factory/<spec-slug>/WI-<number>/`, at the repository root. `<number>` is the work item's `ordinal`. Numbers restart in every spec, so the spec's folder keeps two specs' `WI-3` apart. [execution/scripts/init-work-item.sh](execution/scripts/init-work-item.sh) creates it, and the files are committed with the change. That way, reviewers see how the work was done, and any later session can resume it.
 
 | File | Holds |
 |------|-------|

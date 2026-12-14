@@ -12,7 +12,7 @@ List the paths this work changed. Diff from the merge base of the current branch
 - Split the changed paths into a few coherent buckets, by layer, module or top-level directory, so that each one fits a focused pass.
 - Start one reviewer per bucket. Give each reviewer:
   - the work item ID and spec ID;
-  - the path to `.swe-factory/<work-item-id>/`;
+  - the path to `.swe-factory/<spec-slug>/WI-<number>/`;
   - its bucket of paths.
 - Reviewers fetch the requirements and designs from Envole themselves. Don't summarize them for the reviewers: the point of the review is to check the work without leaning on the implementer's account of it.
 

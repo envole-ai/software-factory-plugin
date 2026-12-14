@@ -1,4 +1,4 @@
-# Review log: {{WORK_ITEM_TITLE}}
+# Review log: {{WORK_ITEM_REF}} {{WORK_ITEM_TITLE}}
 
 **Work item:** {{WORK_ITEM_TITLE}} (`{{WORK_ITEM_ID}}`)
 **Initialized (UTC):** {{INITIALIZED_AT}}

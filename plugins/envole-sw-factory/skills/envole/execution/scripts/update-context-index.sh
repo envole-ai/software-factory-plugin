@@ -6,7 +6,8 @@ set -euo pipefail
 print_usage() {
   cat <<'USAGE'
 Usage:
-  bash update-context-index.sh --work-item-id <id> [--output-root <dir> | --context-path <file>]
+  bash update-context-index.sh --spec-slug <slug> --work-item-number <n> [--output-root <dir>]
+  bash update-context-index.sh --context-path <file>
     [--requirement-document "<title>|<id>|<checksum>"]...
     [--requirement "<display-id> <title>|<id>"]...
     [--design "<title>|<id>|<checksum>"]...
@@ -14,12 +15,14 @@ Usage:
     [--test "<title>|<id>"]...
     [--status <status>] [--branch <branch>] [--pull-request-url <url>]
 
-Every entry flag can be repeated. The checksum part is optional.
+Every entry flag can be repeated. The checksum part is optional. Pass the same --spec-slug (or the
+spec ID, if there is no slug) that init-work-item.sh was given.
 context.md must already exist: create it with init-work-item.sh.
 USAGE
 }
 
-WORK_ITEM_ID=""
+SPEC_SLUG=""
+WORK_ITEM_NUMBER=""
 OUTPUT_ROOT=".swe-factory"
 CONTEXT_PATH=""
 STATUS=""
@@ -29,7 +32,8 @@ ENTRIES=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --work-item-id) WORK_ITEM_ID="${2:-}"; shift 2 ;;
+    --spec-slug) SPEC_SLUG="${2:-}"; shift 2 ;;
+    --work-item-number) WORK_ITEM_NUMBER="${2:-}"; shift 2 ;;
     --output-root) OUTPUT_ROOT="${2:-}"; shift 2 ;;
     --context-path) CONTEXT_PATH="${2:-}"; shift 2 ;;
     --requirement-document) ENTRIES+=("Requirement documents"$'\t'"${2:-}"); shift 2 ;;
@@ -46,12 +50,12 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$CONTEXT_PATH" ]]; then
-  if [[ -z "$WORK_ITEM_ID" ]]; then
-    echo "Error: --work-item-id (or --context-path) is required." >&2
+  if [[ -z "$SPEC_SLUG" || -z "$WORK_ITEM_NUMBER" ]]; then
+    echo "Error: --spec-slug and --work-item-number (or --context-path) are required." >&2
     exit 1
   fi
-  DIRECTORY_NAME="$(printf '%s' "$WORK_ITEM_ID" | tr -c 'A-Za-z0-9._-' '-')"
-  CONTEXT_PATH="$OUTPUT_ROOT/$DIRECTORY_NAME/context.md"
+  SPEC_FOLDER="$(printf '%s' "$SPEC_SLUG" | tr -c 'A-Za-z0-9._-' '-')"
+  CONTEXT_PATH="$OUTPUT_ROOT/$SPEC_FOLDER/WI-$WORK_ITEM_NUMBER/context.md"
 fi
 
 if [[ ! -f "$CONTEXT_PATH" ]]; then

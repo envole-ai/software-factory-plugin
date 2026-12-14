@@ -11,7 +11,7 @@ When the agent implements a work item, it:
 4. hands the change to an independent reviewer, and loops until the reviewer approves;
 5. writes back to Envole: it links the changed files to the work item and its designs, records a run for each Envole test, and moves the work item to `IN_REVIEW`.
 
-It keeps four files for each work item under `.swe-factory/<work-item-id>/` and commits them with the change:
+It keeps four files for each work item under `.swe-factory/<spec-slug>/WI-<number>/` and commits them with the change:
 - **a checklist**, where every item ends checked or skipped with a reason;
 - **a context index** of every record it read, with document checksums so it can spot edits made mid-work;
 - **the implementation plan**;

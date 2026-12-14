@@ -1,4 +1,4 @@
-# Implementation plan: {{WORK_ITEM_TITLE}}
+# Implementation plan: {{WORK_ITEM_REF}} {{WORK_ITEM_TITLE}}
 
 **Work item:** {{WORK_ITEM_TITLE}} (`{{WORK_ITEM_ID}}`)
 **Created (UTC):** {{INITIALIZED_AT}}

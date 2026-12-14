@@ -2,11 +2,11 @@
 
 Implement one Envole work item end to end: gather its context, plan, build, review, then write back to Envole. Each step ends on a **Done when** line. Finish that before starting the next step. Tick each checklist item as soon as you complete it, rather than at the end.
 
-`<skill>` below means this skill's directory, the one that holds `SKILL.md`. `<dir>` means `.swe-factory/<work-item-id>/` at the repository root.
+`<skill>` below means this skill's directory, the one that holds `SKILL.md`. `<dir>` means `.swe-factory/<spec-slug>/WI-<number>/` at the repository root, where `<number>` is the work item's `ordinal` and `<spec-slug>` is the spec's `slug` (its ID when it has no slug).
 
 ## 1. Resume or initialize
 
-You need the work item ID and its spec ID. If you were given a title, a link or an ordinal instead, find the IDs with `list_specs` and `list_work_items`.
+You need the work item's ID and number (`ordinal`), and its spec's ID and slug. If you were given a title, a link or a `WI-<number>` instead, find them with `list_specs` and `list_work_items`.
 
 If `<dir>` already exists, an earlier session started this work item. Resume it:
 - read its four files;
@@ -24,9 +24,11 @@ If none applies, initialize:
 
 ```bash
 bash <skill>/execution/scripts/init-work-item.sh \
+  --work-item-number "<number>" \
   --work-item-id "<work-item-id>" \
   --work-item-title "<title>" \
-  --spec-id "<spec-id>"
+  --spec-id "<spec-id>" \
+  --spec-slug "<spec-slug>"
 ```
 
 Then call `update_work_item` with `status: IN_PROGRESS`.
@@ -39,7 +41,7 @@ Read only; write no code yet. Record what you read with `update-context-index.sh
 
 ```bash
 bash <skill>/execution/scripts/update-context-index.sh \
-  --work-item-id "<work-item-id>" \
+  --spec-slug "<spec-slug>" --work-item-number "<number>" \
   --requirement-document "<title>|<id>|<checksum>" \
   --requirement "<display-id> <title>|<id>" \
   --design "<title>|<id>|<checksum>" \

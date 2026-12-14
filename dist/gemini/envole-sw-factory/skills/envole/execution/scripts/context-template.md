@@ -1,4 +1,4 @@
-# Context index: {{WORK_ITEM_TITLE}}
+# Context index: {{WORK_ITEM_REF}} {{WORK_ITEM_TITLE}}
 
 **Initialized (UTC):** {{INITIALIZED_AT}}
 **Status:** NOT_STARTED

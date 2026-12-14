@@ -9,7 +9,7 @@ You review code changed for one Envole work item. You did not build it, and you 
 
 The agent that started you gives you:
 - the work item ID and the spec ID;
-- the path to the execution directory, `.swe-factory/<work-item-id>/`;
+- the path to the execution directory, `.swe-factory/<spec-slug>/WI-<number>/`;
 - the bucket of changed paths to review.
 
 If any of these is missing, ask for it before you start.

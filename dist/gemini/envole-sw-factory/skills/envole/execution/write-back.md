@@ -56,7 +56,7 @@ Then record the branch and the pull request in `context.md`:
 
 ```bash
 bash <skill>/execution/scripts/update-context-index.sh \
-  --work-item-id "<work-item-id>" --status "IN_REVIEW" \
+  --spec-slug "<spec-slug>" --work-item-number "<number>" --status "IN_REVIEW" \
   --branch "<branch>" --pull-request-url "<url>"
 ```
 
