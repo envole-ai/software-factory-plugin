@@ -30,7 +30,7 @@ The plan turns what you read in Envole into concrete changes to this repository.
    - two designs that disagree;
    - work that only an out-of-scope item could do.
 
-   For each one, record its answer and who gave it.
+   For each one, record its answer, who gave it, and the comment thread that holds it in Envole, if any.
 9. **Deviations.** Note any departure from a design. Each one must have the user's agreement before it is built.
 10. **Follow-ups.** Note what you noticed that falls outside the work item's scope. You don't build any of it.
 

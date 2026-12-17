@@ -113,6 +113,17 @@ describe('update-context-index.sh', () => {
     assert.match(sectionOf(readContext(), 'Referenced designs'), /Designs reached through mentions/);
   });
 
+  test('records comment threads in their own section, replacing a thread recorded again', () => {
+    runScript('update-context-index.sh', ...workItem,
+      '--comment-thread', 'Payments API · Refund flow: should refunds be async?|thread-1');
+    runScript('update-context-index.sh', ...workItem,
+      '--comment-thread', 'Payments API · Refund flow: async refunds, agreed sync|thread-1');
+    const threads = sectionOf(readContext(), 'Comment threads');
+    assert.match(threads, /Open threads on the documents above/);
+    assert.match(threads, /- Payments API · Refund flow: async refunds, agreed sync \(`thread-1`\)/);
+    assert.doesNotMatch(threads, /should refunds be async/);
+  });
+
   test('sets the status, branch and pull request', () => {
     runScript('update-context-index.sh', ...workItem,
       '--status', 'IN_REVIEW', '--branch', 'feature/refunds', '--pull-request-url', 'https://example.com/pull/1');

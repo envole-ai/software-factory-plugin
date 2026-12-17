@@ -17,6 +17,10 @@ It keeps four files for each work item under `.swe-factory/<spec-slug>/WI-<numbe
 - **the implementation plan**;
 - **the review log**.
 
+While it works, it reads the open comment threads on those documents as unsettled points, and records its questions and agreed design deviations as comments on the sections concerned.
+
+It also works through the comment feedback on a document, or on a work item's documents. It answers questions, drafts the changes comments ask for, and weighs each thread by the work items it affects. Every comment and reply goes out under the user's name, so the agent posts only what the user approves.
+
 It also runs queues of work items in dependency order, and guides the agent when it creates or changes specs, requirement documents, designs, work items and tests.
 
 ## Contents
@@ -26,10 +30,12 @@ It also runs queues of work items in dependency order, and guides the agent when
 | `skills/envole/SKILL.md` | entry point: the Envole records, the ground rules and the routing table |
 | `skills/envole/execution/` | guides for executing, planning, reviewing and writing back, plus the templates and scripts behind the work-item directory |
 | `skills/envole/authoring/` | a writing guide for each record type |
+| `skills/envole/comments/` | the commenting rules, and the guide for working through feedback |
 | `agents/envole-reviewer.md` | the reviewer subagent |
 | `skills/envole/connect/` | the connection guide and the script that detects or creates the Envole MCP connection |
 | `skills/envole/SKILL.md` as a command | `/envole-sw-factory:envole <any Envole task>`: loads the rules and routing, then does the task |
 | `commands/implement.md` | `/envole-sw-factory:implement <work items>` |
+| `commands/feedback.md` | `/envole-sw-factory:feedback <a document, or work items>` |
 | `commands/connect.md` | `/envole-sw-factory:connect` |
 
 ## Install

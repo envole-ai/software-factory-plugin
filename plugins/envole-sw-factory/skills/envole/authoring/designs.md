@@ -39,3 +39,7 @@ A design describes the system from the inside: its components, contracts and dec
 | Archive or delete | `archive_design`, `delete_design` |
 
 A design that work items still reference can't be archived; the tool says which ones. Archive or delete a design only when the user asks. Confirm a delete first, naming the design.
+
+## Comments
+
+People review a design by commenting on its sections in the editor. To comment on one, follow [../comments/commenting.md](../comments/commenting.md). To work through the comments it already has, follow [../comments/feedback.md](../comments/feedback.md).

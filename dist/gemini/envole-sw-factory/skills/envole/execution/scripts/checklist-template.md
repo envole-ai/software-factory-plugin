@@ -18,6 +18,7 @@ Every item ends as `[x]`, or as `[SKIP]` followed by a line `Skip reason: …`. 
 - [ ] Every `SYSTEM_CONTEXT`, `CONTAINER` and `COMPONENT` design read in full
 - [ ] Every mentioned or related design followed and read, until none is left unread
 - [ ] Envole tests for the acceptance criteria and this work item identified
+- [ ] Open comment threads on every document read listed; those that bear on this work item recorded in `context.md`
 - [ ] Code located through code references, symbol search and code relations
 - [ ] Similar code in the repository studied for conventions
 - [ ] `context.md` lists every document read, with its checksum
@@ -30,8 +31,9 @@ Every item ends as `[x]`, or as `[SKIP]` followed by a line `Skip reason: …`. 
 - [ ] Every acceptance criterion has a row in the plan's trace
 - [ ] Every binding decision listed with its source design
 - [ ] Open questions answered from the documents, the code or the user
+- [ ] Questions about documents raised as comments the user approved, or `[SKIP]` with why
 - [ ] Changes kept to the work item's scope
-- [ ] Deviations from designs agreed with the user and recorded
+- [ ] Deviations from designs agreed with the user, recorded in the plan, and commented on the design section once the user approved the comment
 - [ ] A test written for every acceptance criterion in the trace
 - [ ] Docs, config, migrations, fixtures or generated files updated where needed
 - [ ] Build passes
@@ -52,6 +54,7 @@ Every item ends as `[x]`, or as `[SKIP]` followed by a line `Skip reason: …`. 
 ## Final completion
 
 - [ ] Change check run: every checksum in `context.md` matches Envole, or the diff was checked against the new content
+- [ ] Comment threads rechecked: new threads read against the diff, settled threads answered, open ones noted on the work item
 - [ ] Every created or changed file linked with `add_work_item_code_reference`
 - [ ] Files that implement a named design component linked with `add_design_code_reference`
 - [ ] A test run recorded for every Envole test in `context.md`

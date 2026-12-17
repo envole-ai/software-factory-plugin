@@ -46,7 +46,8 @@ bash <skill>/execution/scripts/update-context-index.sh \
   --requirement "<display-id> <title>|<id>" \
   --design "<title>|<id>|<checksum>" \
   --referenced-design "<title>|<id>|<checksum>" \
-  --test "<title>|<id>"
+  --test "<title>|<id>" \
+  --comment-thread "<document> · <section>: <what it asks>|<thread-id>"
 ```
 
 Every flag can be repeated. Re-running the script with an ID that is already listed replaces that line, so a changed checksum updates in place.
@@ -74,13 +75,16 @@ Every flag can be repeated. Re-running the script with an ID that is already lis
    - `get_code_relations` with `CALLERS`, `IMPACT` and `LINKED_ENTITIES` for what changing them affects.
 
    Then read that code and the code next to it. Find a module in the repository that already solves a similar problem, and learn its file layout, naming, error handling, dependency injection and test style. Use subagents for this exploration when the platform has them and the areas don't overlap.
-7. **Decisions outside the documents.** When a design leaves a question open, call `search_knowledge_graph` with `specId` and `primaryIntent: DECISION_QUERY`.
+7. **Open comment threads.** For each requirement document and design you read, call `list_spec_document_comments`. Place each thread on its section, as [../comments/commenting.md](../comments/commenting.md) describes. Keep the threads on sections that this work item builds on, and record them with `--comment-thread`. An open thread is an unsettled point: when one would change what you build, it goes in the plan's *Open questions*.
+8. **Decisions outside the documents.** When a design leaves a question open, call `search_knowledge_graph` with `specId` and `primaryIntent: DECISION_QUERY`.
 
-**Done when:** every Phase 1 item in `checklist.md` is `[x]` or `[SKIP]`, and `context.md` lists every document you read with its checksum.
+**Done when:** every Phase 1 item in `checklist.md` is `[x]` or `[SKIP]`, and `context.md` lists every document you read with its checksum, and every open thread that bears on this work item.
 
 ## 3. Write the implementation plan
 
 Write `<dir>/implementation-plan.md` as [writing-implementation-plans.md](writing-implementation-plans.md) describes. Then settle its **Open questions**: answer each one from the documents or the code where you can, and ask the user about the rest. Never guess at intended behaviour.
+
+Record in Envole each question that concerns a document, so the answer stays with the document rather than only in this session. Following [../comments/commenting.md](../comments/commenting.md), draft a comment on the section it concerns, or a reply when an open thread already covers it. Name the work item as `WI-<number>`. Show the drafts to the user with the questions, and post the ones they approve. Once a question is answered, reply with the answer, and resolve the thread as that guide allows. Record each thread you start with `--comment-thread`.
 
 **Done when:** the plan has no template text left, and no open question that changes behaviour is unanswered.
 
@@ -88,7 +92,7 @@ Write `<dir>/implementation-plan.md` as [writing-implementation-plans.md](writin
 
 Build the plan's steps in order:
 - **Keep to the work item's scope.** Anything else you notice goes in the plan's *Follow-ups* section.
-- **Follow the designs as written:** their components, paths, models, contracts and ADRs. If the code or a new fact shows that a design is wrong, stop and raise it with the user. Implement a deviation only once they agree, and record it in the plan.
+- **Follow the designs as written:** their components, paths, models, contracts and ADRs. If the code or a new fact shows that a design is wrong, stop and raise it with the user. Implement a deviation only once they agree, and record it in the plan. Also draft a comment for the user to approve, on the design section the deviation departs from: what changes, why, and `WI-<number>`. Teammates then see it where they read the design.
 - **Match the conventions you found in step 2.6.**
 - **Write the planned test for each acceptance criterion with the code it tests.**
 - **Keep the plan true:** when the implementation departs from it, update it.

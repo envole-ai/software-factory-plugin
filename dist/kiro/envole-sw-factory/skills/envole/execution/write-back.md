@@ -11,6 +11,13 @@ Designs and requirement documents can change while you work. For each document i
 
 Use the checksum, not the `versionId`. Versions are snapshots taken from time to time, so they can lag behind recent edits.
 
+Then check the comment threads. For each of those documents, call `list_spec_document_comments`:
+- **A new thread on a section this work item builds on:** read it, and check your diff against it.
+- **A thread in `context.md` that is still open:** if this work settles it, draft a reply saying how, and show it to the user. A thread that is still open at handoff goes in the work item's notes.
+- **A thread that asks for something your implementation doesn't do:** stop and raise it with the user before you write anything back.
+
+Record new threads with `update-context-index.sh --comment-thread`.
+
 ## 2. Link the code
 
 Call `add_work_item_code_reference` for every file you created or changed. Pass:
@@ -47,6 +54,7 @@ Call `update_work_item` with `status: IN_REVIEW`. In `notes`, cover:
 - what you built;
 - the deviations the user agreed to;
 - acceptance criteria that have no Envole test;
+- comment threads still open that bear on this work item;
 - follow-ups that fall outside the work item's scope;
 - the branch, and the pull request if one exists.
 

@@ -17,6 +17,10 @@
 
 Designs reached through mentions and related documents while reading the designs above.
 
+## Comment threads
+
+Open threads on the documents above that bear on this work item, and the threads you started.
+
 ## Envole tests
 
 ## Delivery

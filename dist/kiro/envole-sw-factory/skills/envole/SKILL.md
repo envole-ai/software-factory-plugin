@@ -1,7 +1,7 @@
 ---
 name: envole
 argument-hint: <any Envole task, e.g. write a design for payments>
-description: "Work from Envole specs through the Envole MCP: implement one Envole work item or a queue of them with a committed checklist, context index, implementation plan and review log; create and change specs, requirement documents, designs, work items and tests; or connect a coding tool to the Envole MCP. Read this first for any Envole spec task, then follow the guide it routes to."
+description: "Work from Envole specs through the Envole MCP: implement one Envole work item or a queue of them with a committed checklist, context index, implementation plan and review log; work through the comment threads on designs and requirement documents, tied to the work items they affect; create and change specs, requirement documents, designs, work items and tests; or connect a coding tool to the Envole MCP. Read this first for any Envole spec task, then follow the guide it routes to."
 ---
 
 # Envole Software Factory
@@ -26,6 +26,7 @@ Envole holds a product's intent as a **spec**, and this skill turns a spec's wor
   `get_design_document` and `get_requirement_document` also list a document's references in `relatedDocuments` and `artifactReferences`.
 - A **work item** is one implementable slice. It has `inScope`, `outOfScope`, the requirements it covers, the feature design it builds, and the work items that block it.
 - A **test** verifies one acceptance criterion, at `UNIT`, `INTEGRATION` or `E2E` level. A **test run** records whether it passed.
+- A **comment thread** is feedback anchored to one section of a design or requirement document, or to an exact passage in it. Until it is resolved, it is an unsettled point about that section.
 
 ## Rules that hold for every task
 
@@ -39,6 +40,7 @@ Envole holds a product's intent as a **spec**, and this skill turns a spec's wor
 - **The checklist is the contract.** Every checklist item ends as `[x]`, or as `[SKIP]` followed by a reason line. An unchecked item at handoff is an execution failure.
 - **Read a spec's contents from the spec, not from a list.** `list_specs` and `list_org_specs` return spec summaries: their `requirementDocumentIds` and `signals` are `null`, meaning not loaded, never "none". Use `get_spec_state` for a spec's documents and work items, and `list_requirements` for a requirement document's requirements.
 - **Scope is the work item's `inScope`.** Note what else you find; don't build it.
+- **Comments go out under the user's name.** Draft every comment and reply, and post only what the user approves. Resolve a thread a person started only when the user confirms it is addressed. [comments/commenting.md](comments/commenting.md) has the rules.
 - **Humans close work.** The agent moves a work item to `IN_REVIEW` at most. `DONE`, accepting proposals, deleting and archiving records happen only when the user asks.
 - **Version control follows the user.** Commit, push, open a pull request or merge only when the user or the repository's workflow asks for it.
 
@@ -52,6 +54,8 @@ Envole holds a product's intent as a **spec**, and this skill turns a spec's wor
 | Writing the implementation plan | [execution/writing-implementation-plans.md](execution/writing-implementation-plans.md) |
 | Running the review | [execution/review.md](execution/review.md) |
 | Writing results back to Envole | [execution/write-back.md](execution/write-back.md) |
+| Working through comment feedback on a document or a work item's documents | [comments/feedback.md](comments/feedback.md) |
+| Reading, posting, resolving or deleting comments | [comments/commenting.md](comments/commenting.md) |
 | Creating or changing a spec | [authoring/specs.md](authoring/specs.md) |
 | Creating or changing a requirement document | [authoring/requirement-documents.md](authoring/requirement-documents.md) |
 | Creating or changing a design | [authoring/designs.md](authoring/designs.md) |

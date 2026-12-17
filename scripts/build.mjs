@@ -117,7 +117,7 @@ function validateLinks() {
 
 // Each bundle lists the plugin files it contains; directories are copied whole.
 const bundles = {
-  gemini: ['gemini-extension.json', 'GEMINI.md', 'README.md', 'LICENSE', 'skills', 'agents', 'commands/implement.toml', 'commands/connect.toml'],
+  gemini: ['gemini-extension.json', 'GEMINI.md', 'README.md', 'LICENSE', 'skills', 'agents', 'commands/implement.toml', 'commands/connect.toml', 'commands/feedback.toml'],
   kiro: ['POWER.md', 'mcp.json', 'README.md', 'LICENSE', 'skills', 'agents'],
 };
 

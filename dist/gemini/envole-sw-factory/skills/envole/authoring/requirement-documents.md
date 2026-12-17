@@ -46,3 +46,7 @@ Once the body is in, read the extracted requirements back with `list_requirement
 | Archive, restore or delete | `archive_requirement_document`, `restore_requirement_document`, `delete_requirement_document` |
 
 Approve, archive or delete a requirement document only when the user asks. Confirm a delete first, naming the document.
+
+## Comments
+
+People review a requirement document by commenting on its sections in the editor. To comment on one, follow [../comments/commenting.md](../comments/commenting.md). To work through the comments it already has, follow [../comments/feedback.md](../comments/feedback.md).

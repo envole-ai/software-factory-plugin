@@ -13,6 +13,7 @@ Usage:
     [--design "<title>|<id>|<checksum>"]...
     [--referenced-design "<title>|<id>|<checksum>"]...
     [--test "<title>|<id>"]...
+    [--comment-thread "<document> · <section>: <what it asks>|<thread-id>"]...
     [--status <status>] [--branch <branch>] [--pull-request-url <url>]
 
 Every entry flag can be repeated. The checksum part is optional. Pass the same --spec-slug (or the
@@ -41,6 +42,7 @@ while [[ $# -gt 0 ]]; do
     --design) ENTRIES+=("Designs"$'\t'"${2:-}"); shift 2 ;;
     --referenced-design) ENTRIES+=("Referenced designs"$'\t'"${2:-}"); shift 2 ;;
     --test) ENTRIES+=("Envole tests"$'\t'"${2:-}"); shift 2 ;;
+    --comment-thread) ENTRIES+=("Comment threads"$'\t'"${2:-}"); shift 2 ;;
     --status) STATUS="${2:-}"; shift 2 ;;
     --branch) BRANCH="${2:-}"; shift 2 ;;
     --pull-request-url) PULL_REQUEST_URL="${2:-}"; shift 2 ;;
